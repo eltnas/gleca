@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gleca - Treinamento e Suporte</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Gleca Training</div>
+        <div id="auth-buttons">
+            <!-- Will be hidden when logged in -->
+        </div>
+        <div id="user-info" class="user-info hidden">
+            <span id="user-name">Usuário</span>
+            <button id="btn-logout" style="width: auto; padding: 0.5rem 1rem;">Sair</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Login View -->
+        <div id="login-view" class="auth-container">
+            <h2>Login</h2>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="Email" required>
+                <input type="password" id="login-pass" placeholder="Senha" required>
+                <button type="submit">Entrar</button>
+            </form>
+            <p class="toggle-link" id="link-register">Criar nova conta</p>
+        </div>
+
+        <!-- Register View -->
+        <div id="register-view" class="auth-container hidden">
+            <h2>Cadastro</h2>
+            <form id="register-form">
+                <input type="text" id="reg-name" placeholder="Nome Completo" required>
+                <input type="email" id="reg-email" placeholder="Email" required>
+                <input type="password" id="reg-pass" placeholder="Senha" required>
+                <button type="submit">Cadastrar</button>
+            </form>
+            <p class="toggle-link" id="link-login">Já tenho conta</p>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="hidden">
+            <h2>Meus Treinamentos</h2>
+            <div id="lessons-grid" class="dashboard-grid">
+                <!-- Lessons will be injected here -->
+            </div>
+        </div>
+
+        <!-- Lesson View -->
+        <div id="lesson-view" class="hidden">
+            <h2 id="lesson-title-display">Aula</h2>
+            <div class="video-container">
+                <iframe id="video-frame" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div style="text-align: right;">
+                <button id="btn-start-quiz" style="width: auto; padding: 1rem 2rem;">Ir para Atividade</button>
+            </div>
+        </div>
+
+        <!-- Quiz View -->
+        <div id="quiz-view" class="hidden">
+            <h2>Atividade de Fixação</h2>
+            <div id="quiz-questions">
+                <!-- Questions injected here -->
+            </div>
+            <button id="btn-submit-quiz" style="margin-top: 2rem;">Enviar Respostas</button>
+        </div>
+
+        <!-- Result View -->
+        <div id="result-view" class="result-card hidden">
+            <h2>Resultado</h2>
+            <div id="score-value" class="score-display">0 / 0</div>
+            <p id="result-message"></p>
+            <p>Um email com este resultado foi enviado para você.</p>
+            <button id="btn-back-dashboard" style="width: auto; margin-top: 2rem;">Voltar ao Início</button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
